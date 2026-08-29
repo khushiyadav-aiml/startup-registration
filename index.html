@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Cell Startup Registration</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #0d0d18;
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 30px;
+            background: #181827;
+            border: 1px solid #393950;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .tag {
+            color: #c084fc;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 30px;
+        }
+
+        .intro {
+            color: #aaaabd;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #41415a;
+            border-radius: 9px;
+            background: #10101b;
+            color: white;
+            font-size: 15px;
+        }
+
+        input {
+            height: 45px;
+        }
+
+        textarea {
+            height: 90px;
+            resize: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #a855f7;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            height: 48px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(90deg, #7c3aed, #c026d3);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        #message {
+            text-align: center;
+            color: #c4b5fd;
+            font-weight: bold;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 22px 18px;
+                margin: 10px auto;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="tag">E-CELL • STARTUP PROGRAM</div>
+
+        <h1>💡 Startup Pitch Challenge</h1>
+
+        <p class="intro">
+            Have an innovative idea? Register your team and get a chance
+            to present your startup idea.
+        </p>
+
+        <form id="registrationForm">
+
+            <label for="name">Full Name</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="phone">Phone Number</label>
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Enter 10-digit phone number"
+                pattern="[0-9]{10}"
+                required
+            >
+
+            <label for="team">Team Name</label>
+            <input
+                type="text"
+                id="team"
+                placeholder="Enter your team name"
+                required
+            >
+
+            <label for="idea">Startup Idea</label>
+            <textarea
+                id="idea"
+                placeholder="Describe your startup idea..."
+                req
+uired></textarea>
+
+            <button type="submit">Submit Registration →</button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </div>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const message = document.getElementById("message");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            message.textContent = "✓ Registration submitted successfully!";
+
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>
